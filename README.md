@@ -1,3 +1,3 @@
 # BerbagiRasa
-Promject akhir untuk matkul Pemrigraman Web
+Promject akhir untuk matkul Pemrograman Web
 obun disini
