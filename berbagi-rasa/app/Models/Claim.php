@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\DB;
 
 class Claim extends Model
 {
@@ -33,5 +34,21 @@ class Claim extends Model
     public function review(): HasOne
     {
         return $this->hasOne(Review::class);
+    }
+
+    public static function releaseExpired(): void
+    {
+        DB::transaction(function () {
+            $overdue = static::with('food')
+                ->where('status', 'active')
+                ->where('expires_at', '<', now())
+                ->lockForUpdate()
+                ->get();
+
+            foreach ($overdue as $claim) {
+                $claim->update(['status' => 'expired']);
+                $claim->food->returnStock();
+            }
+        });
     }
 }
