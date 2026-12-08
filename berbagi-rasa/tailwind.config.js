@@ -11,6 +11,13 @@ export default {
 
     theme: {
         extend: {
+            colors: {
+                hijau: { DEFAULT: '#6F5846', tua: '#4F3E31' },
+                latar: '#F2EADB',
+                krem: '#E4D7C5',
+                coklat: '#C7B09A',
+                green: { 50: '#F7F1E6', 100: '#EADFCF' },
+            },
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },

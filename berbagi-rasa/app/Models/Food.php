@@ -37,4 +37,19 @@ class Food extends Model
             ->where('quantity_left', '>', 0)
             ->where('pickup_deadline', '>', now());
     }
+
+    public function returnStock(): void
+    {
+        if ($this->status === 'closed') {
+            return;
+        }
+
+        $this->quantity_left++;
+
+        if ($this->status === 'sold_out' && $this->pickup_deadline->isFuture()) {
+            $this->status = 'available';
+        }
+
+        $this->save();
+    }
 }
