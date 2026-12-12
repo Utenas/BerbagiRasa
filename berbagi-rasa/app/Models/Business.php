@@ -10,7 +10,7 @@ class Business extends Model
 {
     protected $fillable = [
         'user_id', 'name', 'address', 'latitude', 'longitude',
-        'open_time', 'close_time', 'description', 'verification_status',
+        'open_time', 'close_time', 'description', 'cover', 'verification_status',
     ];
 
     public function user(): BelongsTo

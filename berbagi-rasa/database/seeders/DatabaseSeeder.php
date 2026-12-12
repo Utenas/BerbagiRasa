@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Bu Ani',
             'email' => 'umkm@berbagirasa.test',
             'password' => 'password123',
-            'role' => 'umkm',
+            'role' => 'user',
         ]);
 
         Business::create([
