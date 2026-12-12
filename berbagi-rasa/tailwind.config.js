@@ -12,7 +12,6 @@ export default {
     theme: {
         extend: {
             colors: {
-                // Nama 'hijau' dipertahankan agar tidak perlu mengubah banyak file; isinya kini warna mocha.
                 hijau: { DEFAULT: '#6F5846', tua: '#4F3E31' },
                 latar: '#F2EADB',
                 krem: '#E4D7C5',
