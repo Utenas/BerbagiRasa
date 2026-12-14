@@ -11,7 +11,7 @@
 
                     <div class="flex items-center gap-4">
                         @if ($user->avatar)
-                            <img src="{{ asset('storage/'.$user->avatar) }}" alt="Foto profil" class="h-20 w-20 rounded-full object-cover">
+                            <img src="{{ \App\Support\BlobStorage::url($user->avatar) }}" alt="Foto profil" class="h-20 w-20 rounded-full object-cover">
                         @else
                             <div class="flex h-20 w-20 items-center justify-center rounded-full bg-coklat text-3xl font-semibold text-krem">{{ strtoupper(substr($user->name, 0, 1)) }}</div>
                         @endif

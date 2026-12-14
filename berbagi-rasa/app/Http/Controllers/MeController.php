@@ -6,7 +6,7 @@ use App\Models\Claim;
 use App\Models\Review;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use App\Support\BlobStorage;
 
 class MeController extends Controller
 {
@@ -49,10 +49,10 @@ class MeController extends Controller
 
         if ($request->hasFile('avatar')) {
             if ($user->avatar) {
-                Storage::disk('public')->delete($user->avatar);
+                BlobStorage::delete($user->avatar);
             }
 
-            $data['avatar'] = $request->file('avatar')->store('avatars', 'public');
+            $data['avatar'] = BlobStorage::putUploadedFile($request->file('avatar'), 'avatars');
         } else {
             unset($data['avatar']);
         }

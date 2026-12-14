@@ -103,7 +103,7 @@
                 <div class="border-t border-white/10 p-4">
                     <div class="flex items-center gap-3">
                         @if ($me->avatar)
-                            <img src="{{ asset('storage/'.$me->avatar) }}" alt="" class="h-10 w-10 rounded-full object-cover">
+                            <img src="{{ \App\Support\BlobStorage::url($me->avatar) }}" alt="" class="h-10 w-10 rounded-full object-cover">
                         @else
                             <span class="flex h-10 w-10 items-center justify-center rounded-full bg-kopi font-semibold text-white">{{ strtoupper(substr($me->name, 0, 1)) }}</span>
                         @endif

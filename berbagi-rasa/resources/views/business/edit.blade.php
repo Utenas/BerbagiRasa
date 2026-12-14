@@ -70,7 +70,7 @@
                     <div>
                         <x-input-label for="cover" value="Foto latar profil usaha (opsional, maksimal 3 MB)" />
                         @if ($business?->cover)
-                            <img src="{{ asset('storage/'.$business->cover) }}" alt="Foto latar" class="mt-1 h-24 w-full rounded-md object-cover">
+                            <img src="{{ \App\Support\BlobStorage::url($business->cover) }}" alt="Foto latar" class="mt-1 h-24 w-full rounded-md object-cover">
                         @endif
                         <input id="cover" name="cover" type="file" accept="image/*" class="block mt-1 w-full text-sm">
                         <x-input-error :messages="$errors->get('cover')" class="mt-2" />

@@ -33,13 +33,13 @@
 
         <div class="h-32 w-full bg-green-100 lg:h-52">
             @if ($cover)
-                <img src="{{ asset('storage/'.$cover) }}" alt="Foto latar" class="h-32 w-full object-cover lg:h-52">
+                <img src="{{ \App\Support\BlobStorage::url($cover) }}" alt="Foto latar" class="h-32 w-full object-cover lg:h-52">
             @endif
         </div>
 
         <div class="-mt-12 lg:-mt-16 flex flex-col items-center px-4 text-center">
             @if ($user->avatar)
-                <img src="{{ asset('storage/'.$user->avatar) }}" alt="Foto profil" class="h-24 w-24 lg:h-32 lg:w-32 rounded-full border-4 border-latar object-cover">
+                <img src="{{ \App\Support\BlobStorage::url($user->avatar) }}" alt="Foto profil" class="h-24 w-24 lg:h-32 lg:w-32 rounded-full border-4 border-latar object-cover">
             @else
                 <div class="flex h-24 w-24 lg:h-32 lg:w-32 items-center justify-center rounded-full border-4 border-latar bg-coklat text-4xl font-semibold text-krem">{{ strtoupper(substr($displayName, 0, 1)) }}</div>
             @endif

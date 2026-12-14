@@ -6,6 +6,7 @@ use App\Models\Business;
 use App\Models\Claim;
 use App\Models\Food;
 use App\Models\Review;
+use App\Support\BlobStorage;
 use Illuminate\Http\Request;
 
 class UserFoodController extends Controller
@@ -61,7 +62,7 @@ class UserFoodController extends Controller
                 'foods' => $b->foods->map(fn ($f) => [
                     'name' => $f->name,
                     'left' => $f->quantity_left,
-                    'photo' => $f->photo ? asset('storage/'.$f->photo) : null,
+                    'photo' => $f->photo ? BlobStorage::url($f->photo) : null,
                 ])->values(),
             ])
             ->values();

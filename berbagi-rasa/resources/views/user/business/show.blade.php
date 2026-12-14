@@ -48,7 +48,7 @@
                             <p class="mt-1 text-gray-700">{{ $review->comment }}</p>
                         @endif
                         @if ($review->photo)
-                            <img src="{{ asset('storage/'.$review->photo) }}" alt="Foto ulasan" class="mt-2 h-24 w-24 rounded-md object-cover">
+                            <img src="{{ \App\Support\BlobStorage::url($review->photo) }}" alt="Foto ulasan" class="mt-2 h-24 w-24 rounded-md object-cover">
                         @endif
                     </div>
                 @empty

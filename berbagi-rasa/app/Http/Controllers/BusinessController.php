@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use App\Support\BlobStorage;
 
 class BusinessController extends Controller
 {
@@ -36,10 +36,10 @@ class BusinessController extends Controller
 
         if ($request->hasFile('cover')) {
             if ($business?->cover) {
-                Storage::disk('public')->delete($business->cover);
+                BlobStorage::delete($business->cover);
             }
 
-            $data['cover'] = $request->file('cover')->store('covers', 'public');
+            $data['cover'] = BlobStorage::putUploadedFile($request->file('cover'), 'covers');
         } else {
             unset($data['cover']);
         }
