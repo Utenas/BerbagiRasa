@@ -1,10 +1,11 @@
 <x-app-layout>
     @php
-        $statusLabel = ['available' => 'Tersedia', 'sold_out' => 'Habis', 'closed' => 'Ditutup'];
+        $statusLabel = ['available' => 'Tersedia', 'sold_out' => 'Habis', 'closed' => 'Ditutup', 'expired' => 'Kedaluwarsa'];
         $statusClass = [
             'available' => 'bg-green-100 text-hijau-tua',
             'sold_out' => 'bg-gray-200 text-gray-600',
             'closed' => 'bg-amber-100 text-amber-800',
+            'expired' => 'bg-red-100 text-red-800',
         ];
     @endphp
 
@@ -49,7 +50,7 @@
                             <tbody>
                                 @foreach ($foods as $food)
                                     <tr class="border-b border-coklat align-middle">
-                                        <td class="py-2 pe-2"><img src="{{ asset('storage/'.$food->photo) }}" alt="{{ $food->name }}" class="h-14 w-14 rounded-md object-cover"></td>
+                                        <td class="py-2 pe-2"><img src="{{ \App\Support\BlobStorage::url($food->photo) }}" alt="{{ $food->name }}" class="h-14 w-14 rounded-md object-cover"></td>
                                         <td class="py-2 pe-2">
                                             {{ $food->name }}
                                             @if ($food->note)
@@ -59,9 +60,9 @@
                                         <td class="py-2 pe-2">{{ $food->type === 'food' ? 'Makanan' : 'Minuman' }}</td>
                                         <td class="py-2 pe-2">{{ $food->quantity_left }} / {{ $food->quantity_total }}</td>
                                         <td class="py-2 pe-2">{{ $food->pickup_deadline->format('d M Y, H:i') }}</td>
-                                        <td class="py-2 pe-2"><span class="rounded-full px-3 py-1 text-xs font-semibold {{ $statusClass[$food->status] }}">{{ $statusLabel[$food->status] }}</span></td>
+                                        <td class="py-2 pe-2"><span class="rounded-full px-3 py-1 text-xs font-semibold {{ $statusClass[$food->display_status] }}">{{ $statusLabel[$food->display_status] }}</span></td>
                                         <td class="py-2">
-                                            @if ($food->status === 'available')
+                                            @if ($food->display_status === 'available')
                                                 <form method="POST" action="{{ route('umkm.foods.close', $food) }}">
                                                     @csrf
                                                     @method('PATCH')

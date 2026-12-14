@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Food;
+use App\Support\BlobStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -11,6 +12,11 @@ class UmkmFoodController extends Controller
     public function index()
     {
         $business = auth()->user()->business;
+
+        if ($business) {
+            Food::releaseExpired($business->id);
+        }
+
         $foods = $business ? $business->foods()->latest()->get() : collect();
 
         return view('umkm.foods.index', compact('business', 'foods'));
@@ -41,7 +47,7 @@ class UmkmFoodController extends Controller
             'pickup_deadline' => ['required', 'date', 'after:now'],
         ]);
 
-        $data['photo'] = $request->file('photo')->store('foods', 'public');
+        $data['photo'] = BlobStorage::putUploadedFile($request->file('photo'), 'foods');
         $data['quantity_left'] = $data['quantity_total'];
 
         $business->foods()->create($data);

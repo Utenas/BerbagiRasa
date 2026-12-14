@@ -66,7 +66,7 @@
 
                         <div class="relative" :class="picked === {{ $food->id }} ? 'z-50' : ''">
                             <button type="button" @click="picked = {{ $food->id }}" class="flex w-full gap-4 rounded-2xl border border-coklat bg-krem p-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md lg:p-4">
-                                <img src="{{ asset('storage/'.$food->photo) }}" alt="{{ $food->name }}" class="h-24 w-24 shrink-0 rounded-xl object-cover lg:h-28 lg:w-28">
+                                <img src="{{ \App\Support\BlobStorage::url($food->photo) }}" alt="{{ $food->name }}" class="h-24 w-24 shrink-0 rounded-xl object-cover lg:h-28 lg:w-28">
                                 <div class="min-w-0 flex-1">
                                     <div class="truncate text-base font-semibold text-gray-900 lg:text-lg">{{ $food->name }}</div>
                                     <div class="mt-0.5 truncate text-sm text-gray-600">

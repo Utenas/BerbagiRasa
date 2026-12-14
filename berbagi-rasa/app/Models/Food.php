@@ -38,6 +38,32 @@ class Food extends Model
             ->where('pickup_deadline', '>', now());
     }
 
+    /**
+     * Lazily close postings whose pickup deadline has passed, mirroring
+     * Claim::releaseExpired(). Returns the number of rows updated.
+     */
+    public static function releaseExpired(?int $businessId = null): int
+    {
+        return static::query()
+            ->where('status', 'available')
+            ->where('pickup_deadline', '<=', now())
+            ->when($businessId !== null, fn ($q) => $q->where('business_id', $businessId))
+            ->update(['status' => 'closed']);
+    }
+
+    /**
+     * Status as shown to the owner: a posting whose pickup deadline has
+     * passed reads as expired even before releaseExpired() sweeps it.
+     */
+    public function getDisplayStatusAttribute(): string
+    {
+        if (in_array($this->status, ['available', 'closed'], true) && $this->pickup_deadline?->isPast()) {
+            return 'expired';
+        }
+
+        return $this->status;
+    }
+
     public function returnStock(): void
     {
         if ($this->status === 'closed') {

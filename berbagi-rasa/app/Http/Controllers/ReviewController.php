@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Claim;
+use App\Support\BlobStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -32,7 +33,7 @@ class ReviewController extends Controller
         }
 
         if ($request->hasFile('photo')) {
-            $data['photo'] = $request->file('photo')->store('reviews', 'public');
+            $data['photo'] = BlobStorage::putUploadedFile($request->file('photo'), 'reviews');
         }
 
         $claim->review()->create($data);

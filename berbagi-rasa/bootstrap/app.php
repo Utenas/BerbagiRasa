@@ -12,6 +12,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // App runs behind the Vercel proxy/container router, which forwards
+        // the original scheme/host in X-Forwarded-* headers. Without this,
+        // Laravel generates http:// asset URLs on the https site (mixed content).
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
             'mode' => \App\Http\Middleware\ModeMiddleware::class,

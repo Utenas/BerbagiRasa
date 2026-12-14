@@ -159,7 +159,7 @@
                     <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                         @foreach ($foods as $food)
                             <a href="{{ route('login') }}" class="flex gap-4 rounded-2xl border border-coklat bg-krem p-4 transition hover:-translate-y-0.5 hover:shadow-md">
-                                <img src="{{ asset('storage/'.$food->photo) }}" alt="{{ $food->name }}" class="h-24 w-24 shrink-0 rounded-xl object-cover">
+                                <img src="{{ \App\Support\BlobStorage::url($food->photo) }}" alt="{{ $food->name }}" class="h-24 w-24 shrink-0 rounded-xl object-cover">
                                 <div class="min-w-0">
                                     <div class="truncate text-lg font-semibold text-gray-900">{{ $food->name }}</div>
                                     <div class="truncate text-sm text-gray-600"><i class="ti ti-building-store"></i> {{ $food->business->name }}</div>
