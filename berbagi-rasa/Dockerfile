@@ -43,6 +43,12 @@ COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 # so compiled Blade views must go there instead of storage/framework/views.
 ENV VIEW_COMPILED_PATH=/tmp/blade-cache
 
+# Laravel manifests (packages.php/services.php) are written to
+# bootstrap/cache on first boot; that directory is read-only at runtime,
+# so redirect the manifest cache paths to writable /tmp as well.
+ENV APP_PACKAGES_CACHE=/tmp/bootstrap-cache/packages.php \
+    APP_SERVICES_CACHE=/tmp/bootstrap-cache/services.php
+
 WORKDIR /var/www/html
 COPY . .
 COPY --from=frontend /app/public/build ./public/build
@@ -65,9 +71,7 @@ COPY docker/entrypoint.sh /usr/local/bin/vercel-entrypoint.sh
 
 RUN chmod +x /usr/local/bin/vercel-entrypoint.sh \
     && rm -rf storage/app/public \
-    && ln -s /tmp/app-public storage/app/public \
-    && rm -rf bootstrap/cache \
-    && ln -s /tmp/bootstrap-cache bootstrap/cache
+    && ln -s /tmp/app-public storage/app/public
 
 ENTRYPOINT ["/usr/local/bin/vercel-entrypoint.sh"]
 
