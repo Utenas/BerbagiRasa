@@ -7,6 +7,11 @@
 
         <title>{{ config('app.name', 'Berbagi Rasa') }}</title>
 
+        <link rel="icon" href="{{ url('favicon.ico') }}?v=2">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ url('favicon-32.png') }}?v=2">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ url('favicon-16.png') }}?v=2">
+        <link rel="apple-touch-icon" href="{{ url('apple-touch-icon.png') }}">
+
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
 

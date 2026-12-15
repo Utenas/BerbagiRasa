@@ -4,6 +4,10 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Berbagi Rasa - Makanan sisa UMKM, gratis untuk sesama</title>
+        <link rel="icon" href="{{ url('favicon.ico') }}?v=2">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ url('favicon-32.png') }}?v=2">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ url('favicon-16.png') }}?v=2">
+        <link rel="apple-touch-icon" href="{{ url('apple-touch-icon.png') }}">
         <meta name="description" content="Berbagi Rasa menghubungkan UMKM kuliner dengan warga sekitar: makanan sisa yang masih layak bisa diambil gratis langsung di lokasi.">
         <meta property="og:type" content="website">
         <meta property="og:title" content="Berbagi Rasa - Makanan sisa UMKM, gratis untuk sesama">
