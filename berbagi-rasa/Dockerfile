@@ -65,7 +65,9 @@ COPY docker/entrypoint.sh /usr/local/bin/vercel-entrypoint.sh
 
 RUN chmod +x /usr/local/bin/vercel-entrypoint.sh \
     && rm -rf storage/app/public \
-    && ln -s /tmp/app-public storage/app/public
+    && ln -s /tmp/app-public storage/app/public \
+    && rm -rf bootstrap/cache \
+    && ln -s /tmp/bootstrap-cache bootstrap/cache
 
 ENTRYPOINT ["/usr/local/bin/vercel-entrypoint.sh"]
 
