@@ -49,6 +49,8 @@ ENV VIEW_COMPILED_PATH=/tmp/blade-cache
 ENV APP_PACKAGES_CACHE=/tmp/bootstrap-cache/packages.php \
     APP_SERVICES_CACHE=/tmp/bootstrap-cache/services.php
 
+RUN mkdir -p /tmp/bootstrap-cache /tmp/blade-cache
+
 WORKDIR /var/www/html
 COPY . .
 COPY --from=frontend /app/public/build ./public/build
