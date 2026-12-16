@@ -1,3 +1,5 @@
 # BerbagiRasa
 Promject akhir untuk matkul Pemrograman Web
-obun disini
+
+link web:
+https://berbagi-rasa-kappa.vercel.app/
